@@ -1,0 +1,100 @@
+/* ===== STYLE GLOBAL ===== */
+/* On remet à zéro les marges par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* On centre la calculatrice au milieu de la page */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #03045e;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== CONTENEUR DE LA CALCULATRICE ===== */
+.calculator {
+    background: #16213e;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px #023e8a;
+    width: 320px;
+}
+
+/* ===== L'ÉCRAN ===== */
+#display {
+    width: 100%;
+    height: 70px;
+    background: #0077b6;
+    border: none;
+    border-radius: 10px;
+    color: #caf0f8;
+    font-size: 2rem;
+    text-align: right;
+    padding: 0 15px;
+    margin-bottom: 15px;
+    /* On empêche l'utilisateur de taper directement dedans (disabled dans le HTML aussi) */
+}
+
+/* ===== GRILLE DES BOUTONS ===== */
+.buttons {
+    /* On crée une grille de 4 colonnes */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* ===== STYLE DE BASE DES BOUTONS ===== */
+.btn {
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    background: #0096c7;
+    color: #eaeaea;
+    transition: background 0.15s;
+}
+
+/* Effet au survol de la souris */
+.btn:hover {
+    background: #1a4a7a;
+}
+
+/* Effet quand on clique */
+.btn:active {
+    background: #00b4d8;
+}
+
+/* ===== BOUTONS SPÉCIAUX ===== */
+
+/* Opérateurs (+ - / × AC DC) */
+.btn.operator {
+    background: #0077b6;
+    color: white;
+}
+
+.btn.operator:hover {
+    background: #00b4d8;
+}
+
+/* Bouton égal */
+.btn.equal {
+    background: #0077b6;
+    color: white;
+    /* Il s'étend sur 2 lignes (du 3 jusqu'au point) */
+    grid-row: span 2;
+}
+
+.btn.equal:hover {
+    background: #00b4d8;
+}
+
+/* Le 0 prend 2 colonnes */
+.btn.zero {
+    grid-column: span 2;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice simple</title>
+
+    <!-- On lie le fichier CSS ici. C'est comme dire : "utilise le style défini dans style.css" -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+        <!-- L'écran qui affiche les chiffres et le résultat.
+             id="display" permet à JavaScript de le retrouver facilement. -->
+        <input type="text" id="display" disabled>
+
+        <!-- Les boutons sont regroupés dans une grille.
+             Chaque bouton a un attribut onclick="..." :
+             ça veut dire "quand on clique, appelle cette fonction JavaScript". -->
+        <div class="buttons">
+
+            <!-- AC = All Clear : efface tout -->
+            <button class="btn operator" onclick="clearAll()">AC</button>
+
+            <!-- DC = Delete Character : efface le dernier caractère -->
+            <button class="btn operator" onclick="deleteLast()">DC</button>
+
+            <!-- Bouton pour la division -->
+            <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+
+            <!-- Bouton pour la multiplication (j'ai mis * car c'est plus courant) -->
+            <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+
+            <!-- Chiffres 7 8 9 -->
+            <button class="btn" onclick="appendToDisplay('7')">7</button>
+            <button class="btn" onclick="appendToDisplay('8')">8</button>
+            <button class="btn" onclick="appendToDisplay('9')">9</button>
+
+            <!-- Bouton pour la soustraction -->
+            <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+
+            <!-- Chiffres 4 5 6 -->
+            <button class="btn" onclick="appendToDisplay('4')">4</button>
+            <button class="btn" onclick="appendToDisplay('5')">5</button>
+            <button class="btn" onclick="appendToDisplay('6')">6</button>
+
+            <!-- Bouton pour l'addition -->
+            <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+
+            <!-- Chiffres 1 2 3 -->
+            <button class="btn" onclick="appendToDisplay('1')">1</button>
+            <button class="btn" onclick="appendToDisplay('2')">2</button>
+            <button class="btn" onclick="appendToDisplay('3')">3</button>
+
+            <!-- Le bouton = qui lance le calcul -->
+            <button class="btn equal" onclick="calculate()">=</button>
+
+            <!-- Chiffre 0 (il prend plus de place) -->
+            <button class="btn zero" onclick="appendToDisplay('0')">0</button>
+
+            <!-- Point décimal -->
+            <button class="btn" onclick="appendToDisplay('.')">.</button>
+
+        </div>
+    </div>
+
+    <!-- On charge le fichier JavaScript à la fin du body.
+         C'est important : le HTML est déjà chargé, donc les éléments existent
+         quand le JS s'exécute. -->
+    <script src="script.js"></script>
+</body>
+</html>
